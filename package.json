@@ -1,0 +1,13 @@
+{
+  "name": "coworkiadev",
+  "version": "1.0.0",
+  "description": "Le projet Coworkia consiste à développer une application web permettant de centraliser la gestion des espaces de coworking. Dans le cadre de ce MVP (Minimum Viable Product)",
+  "main": "index.js",
+  "scripts": {
+    "dev": "code --reuse-window --command workbench.action.tasks.runTask"
+    },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
