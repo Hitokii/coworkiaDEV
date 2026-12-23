@@ -1,0 +1,50 @@
+.zone-card {
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 5px;
+}
+
+.zone-card h1 {
+  margin: 0;
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+.zone-card img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin-top: 10px;
+  border-radius: 5px;
+}   
+
+#prix {
+  font-weight: bold;
+  color: #333;
+}
+
+/* switch state color */
+#state {
+  color: #f0f0f0;
+  padding: 5px;
+  border-radius: 3px;
+  text-align: center;
+  width: 5vw;
+  display: inline-block;
+  vertical-align: middle;
+  text-transform: capitalize;
+  font-size: 0.5em;
+}
+
+#state.disponible {
+  background-color: green;
+}
+
+#state.complet {
+  background-color: red;
+}
+
+#state.indisponible {
+  background-color: gray;
+}
