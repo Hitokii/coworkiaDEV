@@ -1,0 +1,32 @@
+<div class="flex gap-2 p-2">
+  <ng-container *ngFor="let filter of filters">
+    <ng-container [ngSwitch]="filter.type">
+      <input
+        *ngSwitchCase="'text'"
+        type="text"
+        [placeholder]="filter.label"
+        class="border rounded p-1"
+        [(ngModel)]="filter.value"
+      />
+
+      <input
+        *ngSwitchCase="'date'"
+        type="date"
+        class="border rounded p-1"
+        [(ngModel)]="filter.value"
+      />
+
+      <input
+        *ngSwitchCase="'number'"
+        type="number"
+        [placeholder]="filter.label"
+        class="border rounded p-1"
+        [(ngModel)]="filter.value"
+      />
+    </ng-container>
+  </ng-container>
+
+  <button class="bg-gray-400 rounded hover:bg-gray-500 p-2 cursor-pointer" (click)="fallback.emit(filters)">
+    Rechercher
+  </button>
+</div>

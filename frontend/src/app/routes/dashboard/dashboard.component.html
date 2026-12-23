@@ -1,0 +1,8 @@
+<app-filters [filters]="filters" (fallback)="onFiltersApplied($event)"></app-filters>
+<main>
+ <ng-container *ngFor="let zone of zones">
+   <p>{{ zone.name }}</p>
+ </ng-container>
+
+ <app-filters [filters]="addFilters" (fallback)="onZoneCreated($event)"></app-filters>
+</main>
