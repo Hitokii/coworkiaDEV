@@ -10,11 +10,13 @@ import { FormsModule } from '@angular/forms';
   inputs: ['filters', 'fallback']
 })
 export class FiltersComponent {
-  filters = [
-    { label: 'Filtre 1', type: 'text', value: ''},
-    { label: '14/12/2002', type: 'date', value: '' },
-    { label: 'Filtre 3', type: 'number', value: '' }
-  ];
+  filters: any[] = [];
+
+
+  onEnterKey(): void {
+  this.fallback.emit(this.filters);
+  }
+
 
   @Output() fallback = new EventEmitter<any>();
 }

@@ -5,28 +5,31 @@
         *ngSwitchCase="'text'"
         type="text"
         [placeholder]="filter.label"
-        class="border rounded p-1"
+        class="input input-bordered"
+        (keyup.enter)="onEnterKey()"
         [(ngModel)]="filter.value"
       />
 
       <input
         *ngSwitchCase="'date'"
         type="date"
-        class="border rounded p-1"
+        (keyup.enter)="onEnterKey()"
+        class="input input-bordered"
         [(ngModel)]="filter.value"
       />
 
       <input
         *ngSwitchCase="'number'"
         type="number"
+        (keyup.enter)="onEnterKey()"
         [placeholder]="filter.label"
-        class="border rounded p-1"
+        class="input input-bordered"
         [(ngModel)]="filter.value"
       />
     </ng-container>
   </ng-container>
 
-  <button class="bg-gray-400 rounded hover:bg-gray-500 p-2 cursor-pointer" (click)="fallback.emit(filters)">
+  <button class="btn btn-primary" (click)="fallback.emit(filters)">
     Rechercher
   </button>
 </div>

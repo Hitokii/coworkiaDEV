@@ -1,12 +1,12 @@
-<div class="zone-card">
-    <img src="{{ zone?.imageUrl || 'https://via.placeholder.com/100x150' }}" class="w-64 max-h-32" alt="{{ zone?.name }}">
-    <div class="flex">
-        <div>
-            <h1>{{ zone?.name }} - {{ zone?.id }}</h1>
+<div class="card w-64 card-border">
+    <img src="{{ zone?.imageUrl || 'https://via.placeholder.com/100x150' }}" class="w-64 max-h-32 rounded" alt="{{ zone?.name }}">
+    <div class="flex p-2">
+        <div class="card-body">
+            <h2 class="card-title">{{ zone?.name }} - {{ zone?.id }}</h2>
             <p>1 pers. - 10m2 - WiFi</p>
-            <p id="prix">3${{ zone?.prixParHeure ? '/h' : '/jour' }}</p>
+            <p id="text-secondary">3${{ zone?.prixParHeure ? '/h' : '/jour' }}</p>
             <p id="state" class="{{ zone?.state || 'indisponible' }}">{{ zone?.state || 'indisponible' }}</p>
         </div>
-        <button class="bg-blue-500 text-white px-4 text-sm py-2 rounded self-end font-bold" (click)="reserveZone(zone)">Réserver</button>
+        <button class="btn btn-primary self-end" (click)="reserveZone(zone)">Réserver</button>
     </div>
 </div>

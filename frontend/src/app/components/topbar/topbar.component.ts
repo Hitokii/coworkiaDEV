@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-topbar',
   imports: [],
@@ -9,4 +9,10 @@ import { Component } from '@angular/core';
 })
 export class TopbarComponent {
   username: string = 'User';
+
+  constructor(private router: Router) {}
+
+  navigateHome() {
+    this.router.navigate(['/']);
+  }
 }

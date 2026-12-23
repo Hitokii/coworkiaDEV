@@ -21,6 +21,7 @@ export class DashboardComponent {
 
   filteredZones: Zone[] = [];
   zones: Zone[] = [];
+  
   onFiltersApplied(filters: any) {
     console.log('Filters applied:', filters.map((f: any) => f.value).join(', '));
     this.filteredZones = this.zones.filter(zone => {

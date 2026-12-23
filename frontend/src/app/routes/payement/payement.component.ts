@@ -1,19 +1,21 @@
-import { Component } from '@angular/core';
+import { Component, CUSTOM_ELEMENTS_SCHEMA, OnInit } from '@angular/core';
 import { Zone, ZoneService } from '../../services/zone.service';
+import "cally";
 
 @Component({
   selector: 'app-payement',
   imports: [],
   templateUrl: './payement.component.html',
-  styleUrls: ['./payement.component.css'],  
+  styleUrls: ['./payement.component.css'],
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]  
+
 })
-export class PayementComponent {
-  zoneService: ZoneService;
+export class PayementComponent implements OnInit {
   zoneId: number | null = null;
   zone: Zone | null = null;
 
-  constructor(zoneService: ZoneService) {  
-    this.zoneService = zoneService;
+  constructor(private zoneService: ZoneService) {  
     const urlParams = new URLSearchParams(window.location.search);
     this.zoneId = Number(urlParams.get('zoneId'));
   }
@@ -25,15 +27,12 @@ export class PayementComponent {
         console.log(zone);
         if (zone) this.zone = zone;
         else this.zone = null;
+        
+        if (!this.zone) {
+          console.error('Zone not found');
+          window.location.href = '/';
+        }
       });
     }
-
-    if (!this.zone) {
-      console.error('Zone not found');
-      window.location.href = '/';
-    }
   }
-
-  
-
 }
