@@ -1,0 +1,144 @@
+<div class="w-full overflow-x-auto">
+  <div class="border border-base-300 p-2">
+    <div class="flex justify-between px-8 py-2">
+      <h3 class="font-bold text-sm mb-1">Disponibilités — semaine du {{ semaine }}</h3>
+
+      <div class="flex gap-2">
+        <button class="btn btn-secondary btn-sm" (click)="previousWeek()">&lt;</button>
+        <button class="btn btn-secondary btn-sm" (click)="nextWeek()">&gt;</button>
+      </div>
+    </div>
+
+    <table class="table table-sm w-full border-collapse">
+      <thead>
+        <tr class="bg-base-200">
+          <th class="border border-base-300 w-36"></th>
+          <th class="border border-base-300">Lundi</th>
+          <th class="border border-base-300">Mardi</th>
+          <th class="border border-base-300">Mercredi</th>
+          <th class="border border-base-300">Jeudi</th>
+          <th class="border border-base-300">Vendredi</th>
+        </tr>
+      </thead>
+
+      <!-- if zone par heure -->
+      <ng-container *ngIf="!Zone?.prixParHeure">
+        <tbody>
+          <tr>
+            <th class="font-normal border border-base-300">Matin</th>
+
+            <td class="border border-base-300">
+              <span
+                class="badge bg-green-100 text-green-950 border border-green-500"
+              >
+                Libre
+              </span>
+            </td>
+
+            <td class="border border-base-300">
+              <span class="badge bg-red-100 text-red-950 border border-red-500">
+                Pris
+              </span>
+            </td>
+
+            <td class="border border-base-300">
+              <span
+                class="badge bg-green-100 text-green-950 border border-green-500"
+              >
+                Libre
+              </span>
+            </td>
+
+            <td class="border border-base-300">
+              <span
+                class="badge bg-green-100 text-green-950 border border-green-500"
+              >
+                Libre
+              </span>
+            </td>
+
+            <td class="border border-base-300">
+              <span
+                class="badge bg-yellow-100 text-yellow-950 border border-yellow-500"
+              >
+                Sélection
+              </span>
+            </td>
+          </tr>
+
+          <tr>
+            <th class="font-normal border border-base-300">Après-midi</th>
+
+            <td class="border border-base-300">
+              <span
+                class="badge bg-green-100 text-green-950 border border-green-500"
+              >
+                Libre
+              </span>
+            </td>
+
+            <td class="border border-base-300">
+              <span
+                class="badge bg-green-100 text-green-950 border border-green-500"
+              >
+                Libre
+              </span>
+            </td>
+
+            <td class="border border-base-300">
+              <span class="badge bg-red-100 text-red-950 border border-red-500">
+                Pris
+              </span>
+            </td>
+
+            <td class="border border-base-300">
+              <span
+                class="badge bg-green-100 text-green-950 border border-green-500"
+              >
+                Libre
+              </span>
+            </td>
+
+            <td class="border border-base-300">
+              <span
+                class="badge bg-yellow-100 text-yellow-950 border border-yellow-500"
+              >
+                Sélection
+              </span>
+            </td>
+          </tr>
+        </tbody>
+       </ng-container>
+
+       <ng-container *ngIf="Zone?.prixParHeure">
+        <tbody>
+         @for (i of [9,10,11,12,13,14,15,16,17,18]; track $index) {
+          <tr>
+            <th class="font-normal border border-base-300">{{ i }}h</th>
+            @for (j of ["lundi","mardi","mercredi","jeudi","vendredi"]; track $index) {
+              <td class="border border-base-300">
+              @if (reservationsUI[j] && reservationsUI[j].heures && reservationsUI[j].heures[i + ':00'] && reservationsUI[j].heures[i + ':00']) {
+                <span
+                class="badge bg-red-100 text-red-950 border border-red-500"
+              >
+                Pris
+              </span>
+              } @else {
+                <span
+                class="badge bg-green-100 text-green-950 border border-green-500"
+              >
+                Libre
+              </span>
+              }
+            </td>
+            }
+          </tr>
+         }
+        </tbody>
+       </ng-container>
+       
+
+
+      </table>
+  </div>
+</div>

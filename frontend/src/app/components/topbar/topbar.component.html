@@ -5,6 +5,8 @@
     <span>|</span>
     <button>Factures</button>
     <span>|</span>
-    <button>{{ username }}</button>
+    @if (currentUser | async; as user) {
+    <span>{{ user.username }}</span>
+   }
   </nav>
 </div>

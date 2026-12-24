@@ -10,6 +10,9 @@ export interface Zone {
   prix?: number;
   prixParHeure?: boolean;
   state: 'disponible' | 'complet';
+  capacity?: number;
+  equipment?: string[];
+  
 }
 
 @Injectable({
@@ -17,7 +20,7 @@ export interface Zone {
 })
 export class ZoneService {
 
-  private apiUrl = 'http://192.168.1.18:8080/api/zones';
+  private apiUrl = 'http://localhost:8080/api/zones';
 
   constructor(private http: HttpClient) {}
 
@@ -26,10 +29,15 @@ export class ZoneService {
   }
 
   getZoneById(id: number): Observable<Zone> {
-    let res = this.http.get<Zone>(`${this.apiUrl}/${id}`);
-    console.log(`${this.apiUrl}/${id}`)
-    res.subscribe(zone => console.log('Fetched zone:', zone));
-    return res;
+    return this.http.get<Zone>(`${this.apiUrl}/${id}`);
+  }
+
+  getZoneByState(statut: 'disponible' | 'complet'): Observable<Zone[]> {
+    return this.http.get<Zone[]>(`${this.apiUrl}/state/${statut}`);
+  }
+
+  getZoneByDate(date: string): Observable<Zone[]> {
+    return this.http.get<Zone[]>(`${this.apiUrl}/date/${date}`);
   }
 
   createZone(zone: Omit<Zone, 'id'>): Observable<Zone> {

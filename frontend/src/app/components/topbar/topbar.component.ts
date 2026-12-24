@@ -1,16 +1,23 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { User, UserService } from '../../services/user.service';
+import { AsyncPipe } from '@angular/common';
 @Component({
   selector: 'app-topbar',
-  imports: [],
+  imports: [AsyncPipe],
+  providers: [],
   standalone: true,
   templateUrl: './topbar.component.html',
-  styleUrl: './topbar.component.css'
+  styleUrls: ['./topbar.component.css']
 })
 export class TopbarComponent {
-  username: string = 'User';
+  
+  private router = inject(Router);
+  private userService = inject(UserService);
 
-  constructor(private router: Router) {}
+  currentUser = this.userService.currentUser;
+
+
 
   navigateHome() {
     this.router.navigate(['/']);
