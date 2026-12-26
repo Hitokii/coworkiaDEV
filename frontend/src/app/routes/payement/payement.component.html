@@ -14,5 +14,9 @@
   </div>
 </div>
 <div>
-  <app-calendar [Zone]="zone" [reservations]="reservations"></app-calendar>
+  <app-calendar
+  [Zone]="zone"
+  [reservations]="reservations"
+  (reservationSubmit)="createReservation($event)"
+/>
 </div>

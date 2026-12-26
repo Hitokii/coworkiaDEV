@@ -5,6 +5,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import dev.maxence.coworkiaapi.entity.User;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.http.HttpStatus;
 
 @RestController
 @RequestMapping("/api/users")
@@ -26,9 +30,13 @@ public class UserController {
 	}
 
 	@GetMapping("/current")
-	public User getCurrentUser() {
-  // TODO: Login with JWT
-		return userRepository.findById(1L).orElse(null);
+	public User getCurrentUser(@AuthenticationPrincipal Jwt jwt) {
+		try {
+			return userRepository.findById(Long.parseLong(jwt.getSubject()))
+				.orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
+		} catch (NumberFormatException | NullPointerException ex) {
+			throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+		}
 	}
 
 	@GetMapping("/email/{email}")

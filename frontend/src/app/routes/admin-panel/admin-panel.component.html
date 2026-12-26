@@ -1,0 +1,161 @@
+<main class="max-h-[calc(100dvh-4rem)] overflow-y-auto bg-base-200 p-4 md:p-8">
+  <div class="mx-auto max-w-6xl space-y-6">
+    <header class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-3xl font-bold">Administration</h1>
+        <p class="text-base-content/70">Gérer les utilisateurs, les réservations et les zones.</p>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" (click)="load()" [disabled]="loading || saving">
+        Actualiser
+      </button>
+    </header>
+
+    @if (error) { <div role="alert" class="alert alert-error">{{ error }}</div> }
+    @if (message) { <div role="status" class="alert alert-success">{{ message }}</div> }
+    @if (loading) { <p>Chargement…</p> }
+
+    <section class="card bg-base-100 shadow-sm">
+      <div class="card-body">
+        <h2 class="card-title">Utilisateurs</h2>
+        <div class="overflow-x-auto">
+          <table class="table">
+            <thead><tr><th>Nom</th><th>Email</th><th>Rôle</th><th>Actions</th></tr></thead>
+            <tbody>
+              @for (user of users; track user.id) {
+                <tr>
+                  <td>{{ user.username }}</td>
+                  <td>{{ user.email }}</td>
+                  <td>{{ user.isAdmin ? 'Admin' : 'Utilisateur' }}</td>
+                  <td class="flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-sm" [disabled]="saving" (click)="setAdmin(user)">
+                      {{ user.isAdmin ? 'Retirer admin' : 'Rendre admin' }}
+                    </button>
+                    <button type="button" class="btn btn-sm btn-error btn-outline" [disabled]="saving" (click)="deleteUser(user)">
+                      Supprimer
+                    </button>
+                  </td>
+                </tr>
+              } @empty {
+                @if (loaded && !loading) { <tr><td colspan="4">Aucun utilisateur.</td></tr> }
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="card bg-base-100 shadow-sm">
+      <div class="card-body">
+        <h2 class="card-title">Réservations</h2>
+        <div class="overflow-x-auto">
+          <table class="table">
+            <thead><tr><th>N°</th><th>Utilisateur</th><th>Zone</th><th>Début</th><th>Fin</th><th>Statut</th><th>Actions</th></tr></thead>
+            <tbody>
+              @for (reservation of reservations; track reservation.id) {
+                <tr>
+                  <td>{{ reservation.id }}</td>
+                  <td>{{ reservation.user?.username || '—' }}</td>
+                  <td>{{ reservation.zone?.name || '—' }}</td>
+                  <td>{{ reservation.dateStart | date:'short' }}</td>
+                  <td>{{ reservation.dateEnd | date:'short' }}</td>
+                  <td>{{ reservation.statut ? 'Oui' : 'Non' }}</td>
+                  <td class="flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-sm" [disabled]="saving" (click)="setStatus(reservation)">
+                      Modifier le statut
+                    </button>
+                    <button type="button" class="btn btn-sm btn-error btn-outline" [disabled]="saving" (click)="deleteReservation(reservation)">
+                      Supprimer
+                    </button>
+                  </td>
+                </tr>
+              } @empty {
+                @if (loaded && !loading) { <tr><td colspan="7">Aucune réservation.</td></tr> }
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="card bg-base-100 shadow-sm">
+      <div class="card-body">
+        <h2 class="card-title">Zones</h2>
+        <div class="overflow-x-auto">
+          <table class="table">
+            <thead><tr><th>Nom</th><th>Prix</th><th>État</th><th>Capacité</th><th>Actions</th></tr></thead>
+            <tbody>
+              @for (zone of zones; track zone.id) {
+                <tr>
+                  <td>{{ zone.name }}</td>
+                  <td>{{ zone.prix }} € / {{ zone.prixParHeure ? 'heure' : 'jour' }}</td>
+                  <td>{{ zone.state }}</td>
+                  <td>{{ zone.capacity ?? '—' }}</td>
+                  <td class="flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-sm" [disabled]="saving" (click)="editZone(zone)">Modifier</button>
+                    <button type="button" class="btn btn-sm btn-error btn-outline" [disabled]="saving" (click)="deleteZone(zone)">
+                      Supprimer
+                    </button>
+                  </td>
+                </tr>
+              } @empty {
+                @if (loaded && !loading) { <tr><td colspan="5">Aucune zone.</td></tr> }
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="mt-4 text-lg font-semibold">{{ editingZoneId === null ? 'Ajouter une zone' : 'Modifier la zone' }}</h3>
+        <form #zoneFormRef="ngForm" (ngSubmit)="saveZone()" class="grid gap-3 md:grid-cols-2">
+          <label class="form-control">
+            <span>Nom *</span>
+            <input class="input input-bordered w-full" name="name" [(ngModel)]="zoneForm.name" maxlength="255" required />
+          </label>
+          <label class="form-control">
+            <span>Prix *</span>
+            <input class="input input-bordered w-full" type="number" name="prix" [(ngModel)]="zoneForm.prix" min="0" step="0.01" required />
+          </label>
+          <label class="form-control">
+            <span>Tarification</span>
+            <select class="select select-bordered w-full" name="prixParHeure" [(ngModel)]="zoneForm.prixParHeure">
+              <option [ngValue]="true">Par heure</option>
+              <option [ngValue]="false">Par jour</option>
+            </select>
+          </label>
+          <label class="form-control">
+            <span>État</span>
+            <select class="select select-bordered w-full" name="state" [(ngModel)]="zoneForm.state">
+              <option value="disponible">Disponible</option>
+              <option value="complet">Complet</option>
+            </select>
+          </label>
+          <label class="form-control">
+            <span>Capacité</span>
+            <input class="input input-bordered w-full" type="number" name="capacity" [(ngModel)]="zoneForm.capacity" min="0" />
+          </label>
+          <label class="form-control">
+            <span>Surface (m²)</span>
+            <input class="input input-bordered w-full" type="number" name="surface" [(ngModel)]="zoneForm.surface" min="0" step="0.01" />
+          </label>
+          <label class="form-control">
+            <span>URL de l’image</span>
+            <input class="input input-bordered w-full" type="url" name="thumbnailURL" [(ngModel)]="zoneForm.thumbnailURL" maxlength="255" />
+          </label>
+          <label class="form-control">
+            <span>Équipements (séparés par des virgules)</span>
+            <input class="input input-bordered w-full" name="equipment" [(ngModel)]="zoneForm.equipment" />
+          </label>
+          <label class="form-control md:col-span-2">
+            <span>Description</span>
+            <textarea class="textarea textarea-bordered w-full" name="description" [(ngModel)]="zoneForm.description" maxlength="255"></textarea>
+          </label>
+          <div class="flex gap-2 md:col-span-2">
+            <button type="submit" class="btn btn-primary" [disabled]="zoneFormRef.invalid || saving">Enregistrer</button>
+            @if (editingZoneId !== null) {
+              <button type="button" class="btn" [disabled]="saving" (click)="resetZone()">Annuler</button>
+            }
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>

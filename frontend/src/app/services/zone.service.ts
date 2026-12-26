@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 export interface Zone {
@@ -7,8 +7,8 @@ export interface Zone {
   name: string;
   imageUrl?: string;
   description?: string;
-  prix?: number;
-  prixParHeure?: boolean;
+  prix: number;
+  prixParHeure: boolean;
   state: 'disponible' | 'complet';
   capacity?: number;
   equipment?: string[];
@@ -41,6 +41,8 @@ export class ZoneService {
   }
 
   createZone(zone: Omit<Zone, 'id'>): Observable<Zone> {
-    return this.http.post<Zone>(this.apiUrl, zone);
+    const token = sessionStorage.getItem('token');
+    const headers = token ? new HttpHeaders({ Authorization: `Bearer ${token}` }) : undefined;
+    return this.http.post<Zone>(this.apiUrl, zone, { headers });
   }
 }

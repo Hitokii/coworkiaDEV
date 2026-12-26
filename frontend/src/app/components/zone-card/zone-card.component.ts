@@ -1,15 +1,21 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Zone } from '../../services/zone.service';
+import { User, UserService } from '../../services/user.service';
+import { AsyncPipe, CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-zone-card',
-  imports: [],
+  imports: [AsyncPipe, CommonModule],
   templateUrl: './zone-card.component.html',
   styleUrls: ['./zone-card.component.css'],
   inputs: ['zone']
 })
 export class ZoneCardComponent {
+  
   zone: Zone | undefined;
+  private userService = inject(UserService);
+
+  currentUser = this.userService.currentUser;
 
 
   reserveZone(zone: Zone | undefined) {

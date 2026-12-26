@@ -1,4 +1,6 @@
 import { Routes } from '@angular/router';
+import { adminGuard } from './routes/admin-panel/admin.guard';
+import { payementGuard } from './routes/payement/payement.guard';
 
 export const routes: Routes = [
   {
@@ -7,7 +9,21 @@ export const routes: Routes = [
   },
   {
     path: 'payment',
+    canActivate: [payementGuard],
     loadComponent: () => import('./routes/payement/payement.component').then(m => m.PayementComponent)
+  },
+  // {
+  //   path: 'profile',
+  //   loadComponent: () => import('./routes/profile/profile.component').then(m => m.ProfileComponent)
+  // },
+  {
+    path: 'login',
+    loadComponent: () => import('./routes/login/login.component').then(m => m.LoginComponent)
+  },
+  {
+    path: 'admin',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./routes/admin-panel/admin-panel.component').then(m => m.AdminPanelComponent)
   },
   {
    // 404

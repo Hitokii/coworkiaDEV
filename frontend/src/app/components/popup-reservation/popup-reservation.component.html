@@ -1,0 +1,27 @@
+<div *ngIf="isOpen" class="modal modal-open">
+  <div class="modal-box">
+    <h3 class="font-bold text-lg">
+      {{ title }}
+    </h3>
+
+    <div class="py-4">
+      <ng-content></ng-content>
+    </div>
+
+    <div class="modal-action">
+      @if (submitLabel) {
+        <button
+          type="button"
+          class="btn btn-primary"
+          [disabled]="!canSubmit"
+          (click)="submit.emit()"
+        >
+          {{ submitLabel }}
+        </button>
+      }
+      <button class="btn" (click)="closePopup()">Fermer</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" (click)="closePopup()"></div>
+</div>

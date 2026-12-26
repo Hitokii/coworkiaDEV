@@ -1,1 +1,106 @@
-<p>login works!</p>
+<main
+  class="min-h-screen flex items-center justify-center bg-base-200 px-4 py-10"
+>
+  <section class="card w-full max-w-md bg-base-100 shadow-xl">
+    <div class="card-body gap-6">
+      <header class="text-center">
+        <h1 class="text-3xl font-bold">Bienvenu</h1>
+        <p class="mt-2 text-base-content/70">Se connecter ou créer un compte</p>
+      </header>
+
+      <div role="tablist" class="tabs tabs-boxed">
+        <input type="radio" name="my_tabs_2" class="tab" checked="checked" aria-label="Se connecter" />
+        <div class="tab-content border-base-300 bg-base-100 p-10">
+          <form class="space-y-4" (ngSubmit)="login()">
+            <label class="form-control w-full">
+              <span class="label-text mb-2">Email</span>
+              <input
+                type="email"
+                name="loginEmail"
+                [(ngModel)]="email"
+                placeholder="votre@email.com"
+                autocomplete="email"
+                class="input input-bordered w-full"
+                required
+              />
+            </label>
+            <label class="form-control w-full">
+              <span class="label-text mb-2">Mot de passe</span>
+              <input
+                type="password"
+                name="loginPassword"
+                [(ngModel)]="password"
+                placeholder="Votre mot de passe"
+                autocomplete="current-password"
+                class="input input-bordered w-full"
+                required
+              />
+            </label>
+            <div class="text-right">
+              <a href="#" class="link link-primary text-sm"
+                >Mot de passe oublié ?</a
+              >
+            </div>
+            @if (error) { <p role="alert" class="text-error">{{ error }}</p> }
+            <button type="submit" class="btn btn-primary w-full" [disabled]="pending">
+              Se connecter
+            </button>
+          </form>
+          <div class="divider">OR</div>
+          <p class="text-center text-sm text-base-content/70">
+            Nouveau ici ?
+            <label for="register-tab" class="link link-primary cursor-pointer">Créer un compte</label>
+          </p>
+        </div>
+
+        <input id="register-tab" type="radio" name="my_tabs_2" class="tab" aria-label="Créer un compte" />
+        <div class="tab-content border-base-300 bg-base-100 p-10">
+          <form class="space-y-4 flex flex-col gap-1" (ngSubmit)="register()">
+            <label class="form-control w-full">
+              <span class="label-text">Email</span>
+              <input
+                type="email"
+                name="registerEmail"
+                [(ngModel)]="registration.email"
+                placeholder="votre@email.com"
+                autocomplete="email"
+                class="input input-bordered w-full"
+                required
+              />
+            </label>
+             <label class="form-control w-full">
+              <span class="label-text">Nom d'utilisateur</span>
+              <input
+                type="text"
+                name="registerUsername"
+                [(ngModel)]="registration.username"
+                placeholder="Votre nom d'utilisateur"
+                autocomplete="username"
+                class="input input-bordered w-full"
+                required
+              />
+            </label>
+            <label class="form-control w-full">
+              <span class="label-text">Mot de passe</span>
+              <input
+                type="password"
+                name="registerPassword"
+                [(ngModel)]="registration.password"
+                minlength="8"
+                placeholder="Votre mot de passe"
+                autocomplete="new-password"
+                class="input input-bordered w-full"
+                required
+              />
+            </label>
+
+            @if (error) { <p role="alert" class="text-error">{{ error }}</p> }
+            <button type="submit" class="btn btn-primary w-full" [disabled]="pending">
+              Créer un compte
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

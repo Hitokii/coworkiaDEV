@@ -1,144 +1,190 @@
+
 <div class="w-full overflow-x-auto">
   <div class="border border-base-300 p-2">
-    <div class="flex justify-between px-8 py-2">
-      <h3 class="font-bold text-sm mb-1">Disponibilités — semaine du {{ semaine }}</h3>
+    <div class="flex justify-between items-center px-8 py-2">
+      <h3 class="font-bold text-sm">
+        Disponibilités — semaine du {{ semaine }}
+      </h3>
 
       <div class="flex gap-2">
-        <button class="btn btn-secondary btn-sm" (click)="previousWeek()">&lt;</button>
-        <button class="btn btn-secondary btn-sm" (click)="nextWeek()">&gt;</button>
+        <button class="btn btn-secondary btn-sm" (click)="previousWeek()">
+          &lt;
+        </button>
+
+        <button class="btn btn-secondary btn-sm" (click)="currentWeek()">
+          Aujourd'hui
+        </button>
+
+        <button class="btn btn-secondary btn-sm" (click)="nextWeek()">
+          &gt;
+        </button>
       </div>
     </div>
 
     <table class="table table-sm w-full border-collapse">
       <thead>
-        <tr class="bg-base-200">
+        <tr class="bg-base-200 text-center">
           <th class="border border-base-300 w-36"></th>
-          <th class="border border-base-300">Lundi</th>
-          <th class="border border-base-300">Mardi</th>
-          <th class="border border-base-300">Mercredi</th>
-          <th class="border border-base-300">Jeudi</th>
-          <th class="border border-base-300">Vendredi</th>
+          @for (jour of jours; track jour) {
+            <th class="border border-base-300">
+              {{ jour | titlecase }}
+            </th>
+          }
         </tr>
       </thead>
 
-      <!-- if zone par heure -->
-      <ng-container *ngIf="!Zone?.prixParHeure">
+      @if (Zone?.prixParHeure) {
         <tbody>
-          <tr>
-            <th class="font-normal border border-base-300">Matin</th>
+          @for (heure of [9, 10, 11, 12, 13, 14, 15, 16, 17]; track heure) {
+            <tr>
+              <th class="font-normal border border-base-300">
+                {{ heure }}h
+              </th>
 
-            <td class="border border-base-300">
-              <span
-                class="badge bg-green-100 text-green-950 border border-green-500"
-              >
-                Libre
-              </span>
-            </td>
-
-            <td class="border border-base-300">
-              <span class="badge bg-red-100 text-red-950 border border-red-500">
-                Pris
-              </span>
-            </td>
-
-            <td class="border border-base-300">
-              <span
-                class="badge bg-green-100 text-green-950 border border-green-500"
-              >
-                Libre
-              </span>
-            </td>
-
-            <td class="border border-base-300">
-              <span
-                class="badge bg-green-100 text-green-950 border border-green-500"
-              >
-                Libre
-              </span>
-            </td>
-
-            <td class="border border-base-300">
-              <span
-                class="badge bg-yellow-100 text-yellow-950 border border-yellow-500"
-              >
-                Sélection
-              </span>
-            </td>
-          </tr>
-
-          <tr>
-            <th class="font-normal border border-base-300">Après-midi</th>
-
-            <td class="border border-base-300">
-              <span
-                class="badge bg-green-100 text-green-950 border border-green-500"
-              >
-                Libre
-              </span>
-            </td>
-
-            <td class="border border-base-300">
-              <span
-                class="badge bg-green-100 text-green-950 border border-green-500"
-              >
-                Libre
-              </span>
-            </td>
-
-            <td class="border border-base-300">
-              <span class="badge bg-red-100 text-red-950 border border-red-500">
-                Pris
-              </span>
-            </td>
-
-            <td class="border border-base-300">
-              <span
-                class="badge bg-green-100 text-green-950 border border-green-500"
-              >
-                Libre
-              </span>
-            </td>
-
-            <td class="border border-base-300">
-              <span
-                class="badge bg-yellow-100 text-yellow-950 border border-yellow-500"
-              >
-                Sélection
-              </span>
-            </td>
-          </tr>
-        </tbody>
-       </ng-container>
-
-       <ng-container *ngIf="Zone?.prixParHeure">
-        <tbody>
-         @for (i of [9,10,11,12,13,14,15,16,17,18]; track $index) {
-          <tr>
-            <th class="font-normal border border-base-300">{{ i }}h</th>
-            @for (j of ["lundi","mardi","mercredi","jeudi","vendredi"]; track $index) {
-              <td class="border border-base-300">
-              @if (reservationsUI[j] && reservationsUI[j].heures && reservationsUI[j].heures[i + ':00'] && reservationsUI[j].heures[i + ':00']) {
-                <span
-                class="badge bg-red-100 text-red-950 border border-red-500"
-              >
-                Pris
-              </span>
-              } @else {
-                <span
-                class="badge bg-green-100 text-green-950 border border-green-500"
-              >
-                Libre
-              </span>
+              @for (jour of jours; track jour) {
+                <td class="border border-base-300 text-center">
+                  @if (reservationsUI[jour]?.heures?.[heure + ':00']) {
+                    <span class="badge bg-red-100 text-red-950 border border-red-500">
+                      Pris
+                    </span>
+                  } @else if (isUnavailable(jour, heure)) {
+                    <span class="badge bg-base-300 text-base-content">
+                      Indisponible
+                    </span>
+                  } @else {
+                    <button
+                      class="badge btn bg-green-100 text-green-950 border border-green-500"
+                      (click)="openPopup(jour, heure)"
+                    >
+                      Libre
+                    </button>
+                  }
+                </td>
               }
-            </td>
+            </tr>
+          }
+        </tbody>
+      } @else {
+        <tbody>
+          <tr>
+            <th class="font-normal border border-base-300">
+              Journée
+            </th>
+
+            @for (jour of jours; track jour) {
+              <td class="border border-base-300 text-center">
+                @if (reservationsUI[jour]?.journee) {
+                  <span class="badge bg-red-100 text-red-950 border border-red-500">
+                    Pris
+                  </span>
+                } @else if (isUnavailable(jour)) {
+                  <span class="badge bg-base-300 text-base-content">
+                    Indisponible
+                  </span>
+                } @else {
+                  <button
+                    class="badge btn bg-green-100 text-green-950 border border-green-500"
+                    (click)="openPopup(jour, 9)"
+                  >
+                    Libre
+                  </button>
+                }
+              </td>
             }
           </tr>
-         }
         </tbody>
-       </ng-container>
-       
-
-
-      </table>
+      }
+    </table>
   </div>
+
+  @if (Toastmessage) {
+    <div class="toast toast-center toast-top">
+      <div class="alert alert-error text-white">
+        <span>{{ Toastmessage }}</span>
+      </div>
+    </div>
+  }
 </div>
+
+<app-popup-reservation
+  [isOpen]="isPopupOpen"
+  title="Nouvelle réservation"
+  submitLabel="Réserver"
+  [canSubmit]="isReservationValid"
+  (close)="isPopupOpen = false"
+  (submit)="handleCreateReservation()"
+>
+  <form #reservationForm="ngForm" class="space-y-2">
+
+    <label for="startDate" class="block font-medium">
+      Début de réservation
+    </label>
+
+    @if (Zone?.prixParHeure) {
+      <input
+        type="datetime-local"
+        id="startDate"
+        name="startDate"
+        class="input input-bordered w-full"
+        [ngModel]="popupStartTime"
+        readonly
+      />
+    } @else {
+      <input
+        type="date"
+        id="startDate"
+        name="startDate"
+        class="input input-bordered w-full"
+        [ngModel]="popupStartTime"
+        readonly
+      />
+    }
+
+    <label for="endDate" class="block font-medium">
+      Fin de réservation
+    </label>
+
+    @if (Zone?.prixParHeure) {
+      <input
+        type="datetime-local"
+        id="endDate"
+        name="endDate"
+        class="input input-bordered w-full"
+        step="3600"
+        [min]="popupStartTime"
+        [max]="popupStartTime.slice(0, 10) + 'T18:00'"
+        [(ngModel)]="popupEndTime"
+        (ngModelChange)="updateReservation()"
+        required
+      />
+    } @else {
+      <input
+        type="date"
+        id="endDate"
+        name="endDate"
+        class="input input-bordered w-full"
+        [min]="popupStartTime"
+        [(ngModel)]="popupEndTime"
+        (ngModelChange)="updateReservation()"
+        required
+      />
+    }
+
+  </form>
+
+  <div class="divider"></div>
+
+  <div class="flex justify-between items-center">
+    <span class="font-medium">Prix total</span>
+
+    <span class="text-xl font-bold">
+      {{ totalPrice | number:'1.2-2' }} €
+    </span>
+  </div>
+
+  @if (!isReservationValid) {
+    <p class="text-error text-sm">
+      Les dates sélectionnées sont invalides ou le créneau est déjà réservé.
+    </p>
+  }
+</app-popup-reservation>

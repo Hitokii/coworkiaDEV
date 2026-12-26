@@ -48,6 +48,19 @@ export class PayementComponent implements OnInit {
   }
 
 
+  createReservation(reservation: any): void {
+  console.log('Réservation à envoyer :', reservation);
+
+  // this.reservationService.create(reservation).subscribe({
+  //   next: (response) => {
+  //     console.log('Réservation créée', response);
+  //   },
+  //   error: (error) => {
+  //     console.error('Erreur lors de la réservation', error);
+  //   }
+  // });
+}
+
 
 
 }

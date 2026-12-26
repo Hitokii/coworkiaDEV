@@ -1,12 +1,19 @@
 <div class="flex justify-between w-full px-4 h-fit border-b">
   <button (click)="navigateHome()" class="btn btn-ghost uppercase text-4xl text-primary font-bold ">Coworkia</button>
   <nav class="flex gap-2 items-center">
+    @if (currentUserIsAdmin | async; as user) {
+    <button class="btn btn-primary" (click)="navigateAdmin()">Panel Admin</button>
+    <span>|</span>
+    } 
     <button>Mes réservations</button>
     <span>|</span>
     <button>Factures</button>
     <span>|</span>
     @if (currentUser | async; as user) {
     <span>{{ user.username }}</span>
-   }
+    <button (click)="logout()">Se déconnecter</button>
+    } @else {
+    <button (click)="navigateLogin()">Se connecter</button>
+    }
   </nav>
 </div>
