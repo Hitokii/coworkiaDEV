@@ -20,6 +20,7 @@ CREATE TABLE zone(
     prix double precision,
     prix_par_heure boolean,
     state varchar(255),
+    site varchar(255),
     surface real,
     thumbnailurl varchar(255) ,
     PRIMARY KEY(id) 

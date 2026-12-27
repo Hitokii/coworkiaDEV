@@ -8,9 +8,10 @@ import jakarta.persistence.Id;
 @Entity
 public class Zone {
  
-	public Zone(Long id, String name,String thumbnailURL, String description, Double prix, Boolean prixParHeure, String state, Double capacity, Float surface, String[] equipments) {
+	public Zone(Long id, String name,String thumbnailURL, String description, Double prix, Boolean prixParHeure, String state, String site, Double capacity, Float surface, String[] equipments) {
 		this.id = id;
 		this.name = name;
+		this.site = site;
 		this.description = description;
 		this.prix = prix;
 		this.prixParHeure = prixParHeure;
@@ -33,6 +34,7 @@ public class Zone {
 	private Double prix;
 	private Boolean prixParHeure;
 	private String state;
+	private String site;
 	private String thumbnailURL;
 	private Double capacity;
 	private Float surface;
@@ -109,6 +111,14 @@ public class Zone {
 
 	public void setSurface(Float surface) {
 		this.surface = surface;
+	}
+
+	public String getSite() {
+		return site;
+	}
+
+	public void setSite(String site) {
+		this.site = site;
 	}
 
 	public String[] getEquipment() {

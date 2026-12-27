@@ -82,11 +82,12 @@
         <h2 class="card-title">Zones</h2>
         <div class="overflow-x-auto">
           <table class="table">
-            <thead><tr><th>Nom</th><th>Prix</th><th>État</th><th>Capacité</th><th>Actions</th></tr></thead>
+            <thead><tr><th>Nom</th><th>Site</th><th>Prix</th><th>État</th><th>Capacité</th><th>Actions</th></tr></thead>
             <tbody>
               @for (zone of zones; track zone.id) {
                 <tr>
                   <td>{{ zone.name }}</td>
+                  <td>{{ zone.site || '—' }}</td>
                   <td>{{ zone.prix }} € / {{ zone.prixParHeure ? 'heure' : 'jour' }}</td>
                   <td>{{ zone.state }}</td>
                   <td>{{ zone.capacity ?? '—' }}</td>
@@ -98,7 +99,7 @@
                   </td>
                 </tr>
               } @empty {
-                @if (loaded && !loading) { <tr><td colspan="5">Aucune zone.</td></tr> }
+                @if (loaded && !loading) { <tr><td colspan="6">Aucune zone.</td></tr> }
               }
             </tbody>
           </table>
@@ -127,6 +128,10 @@
               <option value="disponible">Disponible</option>
               <option value="complet">Complet</option>
             </select>
+          </label>
+          <label class="form-control">
+            <span>Site *</span>
+            <input class="input input-bordered w-full" name="site" [(ngModel)]="zoneForm.site" maxlength="255" required />
           </label>
           <label class="form-control">
             <span>Capacité</span>

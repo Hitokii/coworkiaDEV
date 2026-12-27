@@ -9,6 +9,7 @@ export interface Zone {
   prix: number | null;
   prixParHeure: boolean;
   state: 'disponible' | 'complet';
+  site?: string;
   thumbnailURL: string;
   capacity: number | null;
   surface: number | null;

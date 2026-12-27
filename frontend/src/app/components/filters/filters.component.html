@@ -26,6 +26,16 @@
         class="input input-bordered w-full sm:w-auto"
         [(ngModel)]="filter.value"
       />
+
+      <select
+        *ngSwitchCase="'select'"
+        class="select select-bordered w-full sm:w-auto"
+        [(ngModel)]="filter.value"
+        (change)="onEnterKey()"
+      >
+        <option value="">Tous les {{ filter.label | lowercase }}s</option>
+        <option *ngFor="let option of filter.options" [value]="option">{{ option }}</option>
+      </select>
     </ng-container>
   </ng-container>
 

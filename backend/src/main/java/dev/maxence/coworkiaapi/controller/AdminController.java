@@ -129,6 +129,7 @@ public class AdminController {
                 || request.prix() == null || !Double.isFinite(request.prix()) || request.prix() < 0
                 || request.prixParHeure() == null
                 || request.state() == null || !List.of("disponible", "complet").contains(request.state())
+                || request.site() == null || request.site().isBlank() || request.site().length() > 255
                 || (request.description() != null && request.description().length() > 255)
                 || (request.thumbnailURL() != null && request.thumbnailURL().length() > 255)
                 || (request.capacity() != null && (!Double.isFinite(request.capacity()) || request.capacity() < 0))
@@ -140,6 +141,7 @@ public class AdminController {
         zone.setPrix(request.prix());
         zone.setPrixParHeure(request.prixParHeure());
         zone.setState(request.state());
+        zone.setSite(request.site().trim());
         zone.setThumbnailURL(request.thumbnailURL());
         zone.setCapacity(request.capacity());
         zone.setSurface(request.surface());
@@ -150,5 +152,5 @@ public class AdminController {
     public record AdminRequest(Boolean isAdmin) {}
     public record StatusRequest(Boolean statut) {}
     public record ZoneRequest(String name, String description, Double prix, Boolean prixParHeure,
-        String state, String thumbnailURL, Double capacity, Float surface, String[] equipment) {}
+        String state, String site, String thumbnailURL, Double capacity, Float surface, String[] equipment) {}
 }

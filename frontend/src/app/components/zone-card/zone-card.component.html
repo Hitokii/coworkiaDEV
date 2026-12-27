@@ -6,10 +6,11 @@
   />
   <div class="flex min-w-0 p-2">
     <div class="card-body min-w-0 break-words p-4">
-      <h2 class="card-title">{{ zone?.name }} - {{ zone?.id }}</h2>
+      <h2 class="card-title">{{ zone?.name }}</h2>
+      <p class="font-semibold">{{ zone?.site }}</p>
       <p>{{ zone?.description }}</p>
       <p>{{ zone?.capacity }} - {{ zone?.equipment }}</p>
-      <p id="text-secondary">3${{ zone?.prixParHeure ? "/h" : "/jour" }}</p>
+      <p id="text-secondary">{{ zone?.prix ?? 0 }} €{{ zone?.prixParHeure ? "/h" : "/jour" }}</p>
 
       @if (currentUser | async; as user) {
         <button class="btn btn-primary self-end" (click)="reserveZone(zone)">

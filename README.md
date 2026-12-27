@@ -39,6 +39,8 @@ psql -h localhost -p 5432 -U postgres -d coworkia -v ON_ERROR_STOP=1 -f demo.sql
 
 Les identifiants de réservation du script supposent que les tables sont vides. Les mots de passe des utilisateurs de démonstration sont fictifs : créez un compte depuis l'application pour vous connecter.
 
+Les zones de démonstration sont réparties sur les sites `Paris` et `Lyon`. Le tableau de bord permet de filtrer les zones à partir du sélecteur « Site ».
+
 ## 3. Configurer et démarrer le backend
 
 Dans `backend`, copiez `.env.example` vers `.env`, puis renseignez les valeurs correspondant à votre base. Par exemple :

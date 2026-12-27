@@ -100,6 +100,7 @@ export class AdminPanelComponent {
       prix: zone.prix,
       prixParHeure: zone.prixParHeure,
       state: zone.state,
+      site: zone.site ?? '',
       thumbnailURL: zone.thumbnailURL ?? '',
       capacity: zone.capacity ?? null,
       surface: zone.surface ?? null,
@@ -162,7 +163,7 @@ export class AdminPanelComponent {
     return {
       id: 0,
       name: '', description: '', prix: null, prixParHeure: true,
-      state: 'disponible', thumbnailURL: '', capacity: null, surface: null, equipment: ''
+      state: 'disponible', site: '', thumbnailURL: '', capacity: null, surface: null, equipment: ''
     };
   }
 }
