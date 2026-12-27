@@ -1,12 +1,12 @@
-<div class="w-full overflow-x-auto">
+<div class="w-full min-w-0">
   <div class="border border-base-300 p-2">
-    <div class="flex justify-between items-center px-8 py-2">
+    <div class="flex flex-wrap items-center justify-between gap-2 px-2 py-2 sm:px-8">
       <h3 class="font-bold text-sm">
         Disponibilités — semaine du {{ semaine }}
       </h3>
 
       <div class="flex gap-2">
-        <button class="btn btn-secondary btn-sm" (click)="previousWeek()">
+        <button class="btn btn-secondary btn-sm" aria-label="Semaine précédente" (click)="previousWeek()">
           &lt;
         </button>
 
@@ -14,13 +14,15 @@
           Aujourd'hui
         </button>
 
-        <button class="btn btn-secondary btn-sm" (click)="nextWeek()">
+        <button class="btn btn-secondary btn-sm" aria-label="Semaine suivante" (click)="nextWeek()">
           &gt;
         </button>
       </div>
     </div>
 
-    <table class="table table-sm w-full border-collapse">
+    <p class="px-2 pb-2 text-sm opacity-70 sm:hidden">Faites défiler le calendrier horizontalement.</p>
+    <div class="w-full overflow-x-auto" role="region" aria-label="Calendrier des disponibilités" tabindex="0">
+    <table class="table table-sm w-full min-w-[700px] border-collapse">
       <thead>
         <tr class="bg-base-200 text-center">
           <th class="border border-base-300 w-36"></th>
@@ -94,6 +96,7 @@
         </tbody>
       }
     </table>
+    </div>
   </div>
 
   @if (Toastmessage) {
@@ -195,7 +198,7 @@
   @if (reservationError) {
     <p role="alert" class="text-error">{{ reservationError }}</p>
   }
-  <div class="flex self-center gap-2 justify-center w-full">
+  <div class="flex w-full flex-col justify-center gap-2 self-center sm:flex-row">
     <button class="btn btn-primary" [disabled]="isSubmitting" (click)="handleCreateReservation()">Valider le paiement</button>
     <button class="btn btn-secondary" [disabled]="isSubmitting" (click)="fakeStripeOpen = false">Refuser le paiement</button>
   </div>

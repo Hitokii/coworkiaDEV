@@ -1,6 +1,6 @@
 <app-filters [filters]="filters" (fallback)="onFiltersApplied($event)"></app-filters>
 <main>
-  <div class="flex flex-wrap gap-4 px-2">
+  <div class="grid grid-cols-1 gap-4 px-2 pb-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
     <ng-container *ngFor="let zone of filteredZones">
       <app-zone-card [zone]="zone"></app-zone-card>
     </ng-container>

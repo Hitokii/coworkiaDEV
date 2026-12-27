@@ -1,4 +1,4 @@
-<main class="max-h-[calc(100dvh-4rem)] overflow-y-auto bg-base-200 p-4 md:p-8">
+<main class="bg-base-200 p-4 md:p-8">
   <div class="mx-auto max-w-6xl space-y-6">
     <header class="flex flex-wrap items-center justify-between gap-3">
       <div>
@@ -15,7 +15,7 @@
     @if (loading) { <p>Chargement…</p> }
 
     <section class="card bg-base-100 shadow-sm">
-      <div class="card-body">
+      <div class="card-body min-w-0 p-4 sm:p-8">
         <h2 class="card-title">Utilisateurs</h2>
         <div class="overflow-x-auto">
           <table class="table">
@@ -45,7 +45,7 @@
     </section>
 
     <section class="card bg-base-100 shadow-sm">
-      <div class="card-body">
+      <div class="card-body min-w-0 p-4 sm:p-8">
         <h2 class="card-title">Réservations</h2>
         <div class="overflow-x-auto">
           <table class="table">
@@ -78,7 +78,7 @@
     </section>
 
     <section class="card bg-base-100 shadow-sm">
-      <div class="card-body">
+      <div class="card-body min-w-0 p-4 sm:p-8">
         <h2 class="card-title">Zones</h2>
         <div class="overflow-x-auto">
           <table class="table">
@@ -148,7 +148,7 @@
             <span>Description</span>
             <textarea class="textarea textarea-bordered w-full" name="description" [(ngModel)]="zoneForm.description" maxlength="255"></textarea>
           </label>
-          <div class="flex gap-2 md:col-span-2">
+          <div class="flex flex-wrap gap-2 md:col-span-2">
             <button type="submit" class="btn btn-primary" [disabled]="zoneFormRef.invalid || saving">Enregistrer</button>
             @if (editingZoneId !== null) {
               <button type="button" class="btn" [disabled]="saving" (click)="resetZone()">Annuler</button>

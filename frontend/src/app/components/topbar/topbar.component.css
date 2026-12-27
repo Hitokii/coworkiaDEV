@@ -1,5 +1,5 @@
 @reference "tailwindcss";
 
 nav button {
-  @apply px-2 py-1 hover:underline font-semibold cursor-pointer;
+  @apply min-h-11 px-2 py-1 hover:underline font-semibold cursor-pointer;
 }
