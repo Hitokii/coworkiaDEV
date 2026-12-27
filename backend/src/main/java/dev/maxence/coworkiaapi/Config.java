@@ -101,6 +101,7 @@ public class Config {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/users/current").authenticated()
                 .requestMatchers("/api/admin", "/api/admin/**").access(adminOnly)
+                .requestMatchers(HttpMethod.POST, "/api/reservations", "/api/reservations/").authenticated()
                 .requestMatchers(HttpMethod.POST, "/api/zones", "/api/zones/").access(adminOnly)
                 .requestMatchers(HttpMethod.DELETE, "/api/zones/**").access(adminOnly)
                 .anyRequest().permitAll()

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Zone } from './zone.service';
 import { User } from './user.service';
@@ -11,6 +11,12 @@ export interface Reservation {
   dateEnd: string;
   user: User;
   statut: boolean;
+}
+
+export interface ReservationRequest {
+  zoneId: number;
+  dateStart: string;
+  dateEnd: string;
 }
 
 @Injectable({
@@ -45,7 +51,9 @@ export class ReservationService {
     return this.http.get<Reservation[]>(`${this.apiUrl}/zone/${zone.id}`);
   }
 
-  createReservation(reservation: Omit<Reservation, 'id'>): Observable<Reservation> {
-    return this.http.post<Reservation>(this.apiUrl, reservation);
+  createReservation(reservation: ReservationRequest): Observable<Reservation> {
+    const token = sessionStorage.getItem('token');
+    const headers = token ? new HttpHeaders({ Authorization: `Bearer ${token}` }) : undefined;
+    return this.http.post<Reservation>(this.apiUrl, reservation, { headers });
   }
 }

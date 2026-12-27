@@ -3,18 +3,10 @@ import { CommonModule } from '@angular/common';
 import { Component, Input, Output, EventEmitter, SimpleChanges, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Zone } from './../../services/zone.service';
-import { Reservation } from '../../services/reservation.service';
+import { Reservation, ReservationRequest } from '../../services/reservation.service';
 import { PopupReservationComponent } from '../popup-reservation/popup-reservation.component';
 import { User, UserService } from '../../services/user.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-
-interface ReservationPayload {
-  dateStart: string;
-  dateEnd: string;
-  zoneId: number;
-  totalPrice: number;
-  user: User;
-}
 
 @Component({
   selector: 'app-calendar',
@@ -25,10 +17,12 @@ interface ReservationPayload {
 export class CalendarComponent {
   @Input() Zone!: Zone;
   @Input() reservations: Reservation[] = [];
+  @Input() isSubmitting = false;
+  @Input() reservationError = '';
   private userService = inject(UserService);
   private user: User | null = null;
 
-  @Output() reservationSubmit = new EventEmitter<ReservationPayload>();
+  @Output() reservationSubmit = new EventEmitter<ReservationRequest>();
 
   private weekStart: Date;
 
@@ -229,17 +223,17 @@ export class CalendarComponent {
     const difference = end.getTime() - start.getTime();
 
     if (difference <= 0) {
-      return this?.Zone?.prix ;
+      return this?.Zone?.prix ?? 0;
     }
 
     if (this.Zone.prixParHeure) {
       const hours = difference / 3600000;
-      return hours * this.Zone.prix;
+      return hours * (this.Zone?.prix ?? 0);
     }
 
     const days = Math.floor(difference / 86400000) + 1;
 
-    return days * this.Zone.prix;
+    return days * (this.Zone?.prix ?? 0);
   }
 
   checkAvailability(): boolean {
@@ -321,6 +315,9 @@ export class CalendarComponent {
   }
 
   handleCreateReservation(): void {
+    if (this.isSubmitting) {
+      return;
+    }
     this.updateReservation();
 
     if (!this.user) {
@@ -333,25 +330,13 @@ export class CalendarComponent {
       return;
     }
 
-    const start = this.Zone.prixParHeure
-      ? new Date(this.popupStartTime)
-      : new Date(`${this.popupStartTime}T00:00:00`);
-
-    const end = this.Zone.prixParHeure
-      ? new Date(this.popupEndTime)
-      : new Date(`${this.popupEndTime}T23:59:59.999`);
-
-    const reservation: ReservationPayload = {
-      dateStart: start.toISOString(),
-      dateEnd: end.toISOString(),
+    const reservation: ReservationRequest = {
+      dateStart: this.Zone.prixParHeure ? this.popupStartTime : `${this.popupStartTime}T00:00:00`,
+      dateEnd: this.Zone.prixParHeure ? this.popupEndTime : `${this.popupEndTime}T23:59:59.999`,
       zoneId: this.Zone.id,
-      totalPrice: this.totalPrice,
-      user: this.user, 
     };
 
     this.reservationSubmit.emit(reservation);
-
-    this.isPopupOpen = false;
   }
 
   showToast(message: string): void {
@@ -361,4 +346,7 @@ export class CalendarComponent {
       this.Toastmessage = '';
     }, 3000);
   }
+
+
+  fakeStripeOpen: boolean = false;
 }

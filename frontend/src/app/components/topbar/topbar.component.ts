@@ -37,4 +37,12 @@ export class TopbarComponent {
   navigateAdmin() {
     this.router.navigate(['/admin']);
   }
+
+  navigateReservations() {
+    this.router.navigate(['/reservations']);
+  }
+
+  navigateFactures() {
+    this.router.navigate(['/factures']);
+  }
 }

@@ -7,23 +7,6 @@ import { Reservation } from '../../services/reservation.service';
 import { User } from '../../services/user.service';
 import { Zone } from '../../services/zone.service';
 
-interface AdminZone extends Zone {
-  thumbnailURL: string | null;
-  surface: number | null;
-}
-
-interface ZoneForm {
-  name: string;
-  description: string;
-  prix: number | null;
-  prixParHeure: boolean;
-  state: 'disponible' | 'complet';
-  thumbnailURL: string;
-  capacity: number | null;
-  surface: number | null;
-  equipment: string;
-}
-
 interface AdminReservation extends Omit<Reservation, 'user' | 'zone'> {
   user: User | null;
   zone: Zone | null;
@@ -39,14 +22,14 @@ export class AdminPanelComponent {
   private apiUrl = 'http://localhost:8080/api/admin';
   users: User[] = [];
   reservations: AdminReservation[] = [];
-  zones: AdminZone[] = [];
+  zones: Zone[] = [];
   loading = false;
   loaded = false;
   saving = false;
   message = '';
   error = '';
   editingZoneId: number | null = null;
-  zoneForm: ZoneForm = this.emptyZone();
+  zoneForm: Zone = this.emptyZone();
 
   constructor(private http: HttpClient) {}
 
@@ -66,7 +49,7 @@ export class AdminPanelComponent {
     forkJoin({
       users: this.http.get<User[]>(`${this.apiUrl}/users`, { headers }),
       reservations: this.http.get<AdminReservation[]>(`${this.apiUrl}/reservations`, { headers }),
-      zones: this.http.get<AdminZone[]>(`${this.apiUrl}/zones`, { headers })
+      zones: this.http.get<Zone[]>(`${this.apiUrl}/zones`, { headers })
     }).subscribe({
       next: data => {
         this.users = data.users;
@@ -108,9 +91,10 @@ export class AdminPanelComponent {
     }
   }
 
-  editZone(zone: AdminZone): void {
+  editZone(zone: Zone): void {
     this.editingZoneId = zone.id;
     this.zoneForm = {
+      id: zone.id,
       name: zone.name,
       description: zone.description ?? '',
       prix: zone.prix,
@@ -119,7 +103,7 @@ export class AdminPanelComponent {
       thumbnailURL: zone.thumbnailURL ?? '',
       capacity: zone.capacity ?? null,
       surface: zone.surface ?? null,
-      equipment: (zone.equipment ?? []).join(', ')
+      equipment: (zone.equipment ?? [])
     };
   }
 
@@ -139,7 +123,7 @@ export class AdminPanelComponent {
     this.send(request, 'Zone enregistrée.', () => this.resetZone());
   }
 
-  deleteZone(zone: AdminZone): void {
+  deleteZone(zone: Zone): void {
     if (confirm(`Supprimer la zone ${zone.name} ?`)) {
       this.send(this.http.delete(`${this.apiUrl}/zones/${zone.id}`, { headers: this.headers }),
         'Zone supprimée.', () => {
@@ -174,8 +158,9 @@ export class AdminPanelComponent {
     return 'Une erreur est survenue. Réessayez.';
   }
 
-  private emptyZone(): ZoneForm {
+  private emptyZone(): Zone {
     return {
+      id: 0,
       name: '', description: '', prix: null, prixParHeure: true,
       state: 'disponible', thumbnailURL: '', capacity: null, surface: null, equipment: ''
     };

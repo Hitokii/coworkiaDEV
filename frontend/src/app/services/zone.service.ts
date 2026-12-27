@@ -5,14 +5,14 @@ import { Observable } from 'rxjs';
 export interface Zone {
   id: number;
   name: string;
-  imageUrl?: string;
-  description?: string;
-  prix: number;
+  description: string;
+  prix: number | null;
   prixParHeure: boolean;
   state: 'disponible' | 'complet';
-  capacity?: number;
-  equipment?: string[];
-  
+  thumbnailURL: string;
+  capacity: number | null;
+  surface: number | null;
+  equipment: string;
 }
 
 @Injectable({

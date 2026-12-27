@@ -1,6 +1,6 @@
-<div class="card w-64 card-border">
+<div class="card w-64 h-full card-border">
   <img
-    src="{{ zone?.imageUrl || 'https://via.placeholder.com/100x150' }}"
+    src="{{ zone?.thumbnailURL }}"
     class="w-64 max-h-32 rounded"
     alt="{{ zone?.name }}"
   />
@@ -8,11 +8,8 @@
     <div class="card-body">
       <h2 class="card-title">{{ zone?.name }} - {{ zone?.id }}</h2>
       <p>{{ zone?.description }}</p>
-      <p>{{ zone?.capacity }} - {{ zone?.equipment?.join(", ") }}</p>
+      <p>{{ zone?.capacity }} - {{ zone?.equipment }}</p>
       <p id="text-secondary">3${{ zone?.prixParHeure ? "/h" : "/jour" }}</p>
-      <p id="state" class="{{ zone?.state || 'indisponible' }}">
-        {{ zone?.state || "indisponible" }}
-      </p>
 
       @if (currentUser | async; as user) {
         <button class="btn btn-primary self-end" (click)="reserveZone(zone)">

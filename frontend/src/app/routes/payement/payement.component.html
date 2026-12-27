@@ -1,22 +1,28 @@
 <div class="flex p-4">
   <img
-    src="{{ zone?.imageUrl || 'https://via.placeholder.com/100x150' }}"
+    src="{{ zone?.thumbnailURL  || 'https://via.placeholder.com/100x150' }}"
     class="w-64 max-h-32 rounded"
     alt="{{ zone?.name }}"
   />
   <div class="ml-4">
     <h2 class="text-xl font-bold">{{ zone?.name }}</h2>
-    <p>1 pers. - 10m2 - WiFi</p>
-    <p id="text-secondary">3${{ zone?.prixParHeure ? "/h" : "/jour" }}</p>
+    <p>{{ zone?.description }}</p>
+    <p>{{ zone?.capacity ?? 0 }} pers. - {{ zone?.surface ?? 0 }}m² - {{ zone?.equipment }}</p>
+    <p id="text-secondary">{{zone?.prix ?? 0}}${{ zone?.prixParHeure ? "/h" : "/jour" }}</p>
     <p id="state" class="{{ zone?.state || 'indisponible' }}">
       {{ zone?.state || "indisponible" }}
     </p>
   </div>
 </div>
 <div>
+  @if (reservationMessage) {
+    <div role="status" class="alert alert-success">{{ reservationMessage }}</div>
+  }
   <app-calendar
   [Zone]="zone"
   [reservations]="reservations"
+  [isSubmitting]="isSubmitting"
+  [reservationError]="reservationError"
   (reservationSubmit)="createReservation($event)"
 />
 </div>

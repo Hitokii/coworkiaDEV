@@ -1,5 +1,5 @@
+import { Zone } from './../../services/zone.service';
 import { Component, inject } from '@angular/core';
-import { Zone } from '../../services/zone.service';
 import { User, UserService } from '../../services/user.service';
 import { AsyncPipe, CommonModule } from '@angular/common';
 
@@ -16,6 +16,11 @@ export class ZoneCardComponent {
   private userService = inject(UserService);
 
   currentUser = this.userService.currentUser;
+
+  constructor() {
+    console.log(this.zone);
+  }
+
 
 
   reserveZone(zone: Zone | undefined) {

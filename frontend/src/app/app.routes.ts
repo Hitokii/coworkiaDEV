@@ -12,10 +12,10 @@ export const routes: Routes = [
     canActivate: [payementGuard],
     loadComponent: () => import('./routes/payement/payement.component').then(m => m.PayementComponent)
   },
-  // {
-  //   path: 'profile',
-  //   loadComponent: () => import('./routes/profile/profile.component').then(m => m.ProfileComponent)
-  // },
+  {
+    path: 'reservations',
+    loadComponent: () => import('./routes/myreservations/myreservations.component').then(m => m.MyreservationsComponent)
+  },
   {
     path: 'login',
     loadComponent: () => import('./routes/login/login.component').then(m => m.LoginComponent)
